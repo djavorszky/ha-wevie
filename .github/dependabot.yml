@@ -1,0 +1,11 @@
+version: 2
+updates:
+  # Moves the unit tests to each new Home Assistant test harness as it is published.
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

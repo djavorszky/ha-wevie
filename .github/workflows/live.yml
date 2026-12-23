@@ -1,0 +1,24 @@
+name: Live contract
+
+# Reads the real wevie with a real key, daily, and checks the answer against the contract and the parser.
+# Needs the repository secret WEVIE_KEY (Settings > Secrets and variables > Actions); skips without it.
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - run: pip install -r requirements_live.txt
+      - run: python tests/live/check.py
+        env:
+          WEVIE_KEY: ${{ secrets.WEVIE_KEY }}

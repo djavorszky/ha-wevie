@@ -1,0 +1,91 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect wevie",
+        "description": "Create a key in wevie under [Settings › Home Assistant]({settings_url}) and paste it here. Home Assistant only reads your logbook with it; it cannot change anything.",
+        "data": {
+          "api_key": "Key",
+          "url": "wevie address"
+        },
+        "data_description": {
+          "api_key": "Starts with wevie_ha_. Pasting the whole line wevie shows is fine.",
+          "url": "Leave as it is unless you use another wevie, such as a preview."
+        }
+      },
+      "reauth_confirm": {
+        "title": "wevie needs a new key",
+        "description": "wevie no longer accepts the key this integration uses, perhaps because it was revoked. Create a new one under [Settings › Home Assistant]({settings_url}) and paste it here.",
+        "data": {
+          "api_key": "Key"
+        }
+      },
+      "reconfigure": {
+        "title": "Change the wevie connection",
+        "data": {
+          "api_key": "Key",
+          "url": "wevie address"
+        }
+      }
+    },
+    "error": {
+      "invalid_key": "That doesn't look like a wevie key. It starts with wevie_ha_ followed by 64 letters and digits.",
+      "invalid_url": "Enter an address starting with https://.",
+      "invalid_auth": "wevie didn't accept this key. It may have been revoked; create a new one.",
+      "needs_plus": "Home Assistant is part of wevie Plus, and this account is on the Free plan.",
+      "cannot_connect": "Couldn't reach wevie. Check the address and your internet connection.",
+      "bad_response": "wevie answered with something this version of the integration doesn't understand. Update the integration."
+    },
+    "abort": {
+      "already_configured": "This key is already set up.",
+      "reauth_successful": "The new key works.",
+      "reconfigure_successful": "Saved."
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "wevie didn't accept the key."
+    },
+    "needs_plus": {
+      "message": "Home Assistant is part of wevie Plus, and this account is on the Free plan."
+    },
+    "cannot_connect": {
+      "message": "Couldn't reach wevie: {error}"
+    },
+    "bad_response": {
+      "message": "wevie answered with something this version of the integration doesn't understand ({error}). Update the integration."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "charging": { "name": "Charging" }
+    },
+    "sensor": {
+      "last_charge_ended": { "name": "Last charge", "state_attributes": { "provider": { "name": "Provider" } } },
+      "last_charge_energy": { "name": "Last charge energy" },
+      "last_charge_cost": { "name": "Last charge cost" },
+      "last_charge_soc": { "name": "Battery after last charge" },
+      "month_energy": { "name": "Energy charged this month" },
+      "month_charging_cost": { "name": "Charging cost this month" },
+      "month_price_per_kwh": { "name": "Price per kWh this month" },
+      "last_refuel": { "name": "Last refuel" },
+      "last_refuel_cost": { "name": "Last refuel cost" },
+      "month_fuel_cost": { "name": "Fuel cost this month" },
+      "month_expenses": { "name": "Other costs this month" },
+      "month_total_cost": { "name": "Running costs this month" },
+      "odometer": { "name": "Odometer" },
+      "maintenance": {
+        "name": "Maintenance",
+        "state": {
+          "due": "Due",
+          "soon": "Soon",
+          "later": "Later",
+          "none": "Not set"
+        }
+      },
+      "maintenance_due": { "name": "Maintenance due" },
+      "maintenance_distance_left": { "name": "Distance to maintenance" },
+      "maintenance_forecast": { "name": "Maintenance forecast" }
+    }
+  }
+}

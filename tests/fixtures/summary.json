@@ -1,0 +1,128 @@
+{
+  "currency": "HUF",
+  "timeZone": "Europe/Budapest",
+  "month": "2026-12",
+  "updatedAt": "2026-12-22T10:00:00.000Z",
+  "vehicles": {
+    "12": {
+      "id": 12,
+      "name": "Niro",
+      "powertrain": "bev",
+      "canCharge": true,
+      "canRefuel": false,
+      "odometer": 18250,
+      "odometerUnit": "km",
+      "odometerAt": "2026-12-21T17:30:00.000Z",
+      "charging": true,
+      "chargeStartedAt": "2026-12-22T08:15:00.000Z",
+      "chargeSocStart": 35,
+      "lastCharge": {
+        "endedAt": "2026-12-20T06:00:00.000Z",
+        "energyKwh": 30.5,
+        "cost": 3500,
+        "socEnd": 80,
+        "provider": "Home"
+      },
+      "lastRefuel": null,
+      "month": {
+        "charges": 2,
+        "energyKwh": 50,
+        "chargingCost": 5500,
+        "pricePerKwh": 100,
+        "refuels": 0,
+        "fuelQuantity": 0,
+        "fuelCost": 0,
+        "expenses": 1500,
+        "totalCost": 7000
+      },
+      "maintenance": {
+        "status": "soon",
+        "dueOn": "2027-01-14",
+        "daysLeft": 23,
+        "dueOdometer": 20000,
+        "distanceLeft": 1750,
+        "forecastOn": "2027-01-10"
+      }
+    },
+    "15": {
+      "id": 15,
+      "name": "Outlander",
+      "powertrain": "phev",
+      "canCharge": true,
+      "canRefuel": true,
+      "odometer": 52000.4,
+      "odometerUnit": "mi",
+      "odometerAt": "2026-12-18T12:00:00.000Z",
+      "charging": false,
+      "chargeStartedAt": null,
+      "chargeSocStart": null,
+      "lastCharge": {
+        "endedAt": "2026-12-18T06:00:00.000Z",
+        "energyKwh": 9.8,
+        "cost": null,
+        "socEnd": null,
+        "provider": null
+      },
+      "lastRefuel": {
+        "at": "2026-12-10T15:00:00.000Z",
+        "quantity": 40.25,
+        "unit": "l",
+        "cost": 25000,
+        "provider": "MOL"
+      },
+      "month": {
+        "charges": 1,
+        "energyKwh": 9.8,
+        "chargingCost": 0,
+        "pricePerKwh": null,
+        "refuels": 1,
+        "fuelQuantity": 40.25,
+        "fuelCost": 25000,
+        "expenses": 0,
+        "totalCost": 25000
+      },
+      "maintenance": {
+        "status": "none",
+        "dueOn": null,
+        "daysLeft": null,
+        "dueOdometer": null,
+        "distanceLeft": null,
+        "forecastOn": null
+      }
+    },
+    "20": {
+      "id": 20,
+      "name": "Golf",
+      "powertrain": "ice",
+      "canCharge": false,
+      "canRefuel": true,
+      "odometer": null,
+      "odometerUnit": "km",
+      "odometerAt": null,
+      "charging": false,
+      "chargeStartedAt": null,
+      "chargeSocStart": null,
+      "lastCharge": null,
+      "lastRefuel": null,
+      "month": {
+        "charges": 0,
+        "energyKwh": 0,
+        "chargingCost": 0,
+        "pricePerKwh": null,
+        "refuels": 0,
+        "fuelQuantity": 0,
+        "fuelCost": 0,
+        "expenses": 0,
+        "totalCost": 0
+      },
+      "maintenance": {
+        "status": "due",
+        "dueOn": "2026-12-01",
+        "daysLeft": -21,
+        "dueOdometer": null,
+        "distanceLeft": null,
+        "forecastOn": null
+      }
+    }
+  }
+}
