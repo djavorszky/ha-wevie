@@ -1,0 +1,57 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Daily, so a new Home Assistant release or beta that breaks the integration shows up before Daniel updates.
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Unit tests (Home Assistant test harness)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - name: Install
+        run: |
+          uv venv -p 3.14
+          uv pip install -r requirements_test.txt
+          # Home Assistant pins its dependencies in package_constraints.txt; pip alone may pick newer ones.
+          uv pip install -r requirements_test.txt -c .venv/lib/python3.14/site-packages/homeassistant/package_constraints.txt
+      - run: .venv/bin/ruff check .
+      - run: .venv/bin/ruff format --check .
+      - run: .venv/bin/python -m pytest -q
+
+  boot:
+    name: Boots on Home Assistant ${{ matrix.channel }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The oldest release hacs.json allows, the newest release, and the beta.
+          - channel: minimum
+            spec: homeassistant==2026.10.4
+            pre: ""
+          - channel: stable
+            spec: homeassistant
+            pre: ""
+          - channel: beta
+            spec: homeassistant
+            pre: --prerelease=allow
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - name: Install Home Assistant
+        run: |
+          uv venv -p 3.14
+          uv pip install ${{ matrix.pre }} "${{ matrix.spec }}"
+      - run: .venv/bin/python tests/smoke/boot.py
+        timeout-minutes: 10

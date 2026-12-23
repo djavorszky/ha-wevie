@@ -1,0 +1,6 @@
+# Home Assistant's own test harness; each version pins one Home Assistant release.
+pytest-homeassistant-custom-component==0.13.375
+jsonschema==4.26.0
+# Lets jsonschema check "format": "date-time", which the contract tests rely on.
+rfc3339-validator==0.1.4
+ruff==0.17.8

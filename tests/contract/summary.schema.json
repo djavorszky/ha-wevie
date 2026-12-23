@@ -1,0 +1,315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/djavorszky/ha-wevie/main/tests/contract/summary.schema.json",
+  "title": "wevie Home Assistant summary (GET /api/home-assistant)",
+  "description": "What the wevie integration reads. wevie may add fields; it must not remove, rename or retype these.",
+  "type": "object",
+  "required": [
+    "currency",
+    "timeZone",
+    "month",
+    "updatedAt",
+    "vehicles"
+  ],
+  "properties": {
+    "currency": {
+      "type": "string"
+    },
+    "timeZone": {
+      "type": "string"
+    },
+    "month": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}$"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "vehicles": {
+      "type": "object",
+      "patternProperties": {
+        "^[0-9]+$": {
+          "$ref": "#/$defs/vehicle"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "vehicle": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "powertrain",
+        "canCharge",
+        "canRefuel",
+        "odometer",
+        "odometerUnit",
+        "odometerAt",
+        "charging",
+        "chargeStartedAt",
+        "chargeSocStart",
+        "lastCharge",
+        "lastRefuel",
+        "month",
+        "maintenance"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "powertrain": {
+          "type": "string"
+        },
+        "canCharge": {
+          "type": "boolean"
+        },
+        "canRefuel": {
+          "type": "boolean"
+        },
+        "odometer": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "odometerUnit": {
+          "enum": [
+            "km",
+            "mi"
+          ]
+        },
+        "odometerAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "charging": {
+          "type": "boolean"
+        },
+        "chargeStartedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "chargeSocStart": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "lastCharge": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/lastCharge"
+            }
+          ]
+        },
+        "lastRefuel": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/lastRefuel"
+            }
+          ]
+        },
+        "month": {
+          "$ref": "#/$defs/month"
+        },
+        "maintenance": {
+          "$ref": "#/$defs/maintenance"
+        }
+      }
+    },
+    "lastCharge": {
+      "type": "object",
+      "required": [
+        "endedAt",
+        "energyKwh",
+        "cost",
+        "socEnd",
+        "provider"
+      ],
+      "properties": {
+        "endedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "energyKwh": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "cost": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "socEnd": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "provider": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "lastRefuel": {
+      "type": "object",
+      "required": [
+        "at",
+        "quantity",
+        "unit",
+        "cost",
+        "provider"
+      ],
+      "properties": {
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "quantity": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "cost": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "provider": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "month": {
+      "type": "object",
+      "required": [
+        "charges",
+        "energyKwh",
+        "chargingCost",
+        "pricePerKwh",
+        "refuels",
+        "fuelQuantity",
+        "fuelCost",
+        "expenses",
+        "totalCost"
+      ],
+      "properties": {
+        "charges": {
+          "type": "integer"
+        },
+        "energyKwh": {
+          "type": "number"
+        },
+        "chargingCost": {
+          "type": "number"
+        },
+        "pricePerKwh": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "refuels": {
+          "type": "integer"
+        },
+        "fuelQuantity": {
+          "type": "number"
+        },
+        "fuelCost": {
+          "type": "number"
+        },
+        "expenses": {
+          "type": "number"
+        },
+        "totalCost": {
+          "type": "number"
+        }
+      }
+    },
+    "maintenance": {
+      "type": "object",
+      "required": [
+        "status",
+        "dueOn",
+        "daysLeft",
+        "dueOdometer",
+        "distanceLeft",
+        "forecastOn"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "due",
+            "soon",
+            "later",
+            "none"
+          ]
+        },
+        "dueOn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "daysLeft": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "dueOdometer": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "distanceLeft": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "forecastOn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      }
+    }
+  }
+}
