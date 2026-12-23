@@ -17,7 +17,7 @@ jobs:
     name: Unit tests (Home Assistant test harness)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v7
       - name: Install
         run: |
@@ -47,7 +47,7 @@ jobs:
             spec: homeassistant
             pre: --prerelease=allow
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v7
       - name: Install Home Assistant
         run: |
