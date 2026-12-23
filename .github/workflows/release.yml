@@ -13,7 +13,7 @@ jobs:
   version:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Tag matches manifest.json
         run: |
           manifest=$(jq -r .version custom_components/wevie/manifest.json)
