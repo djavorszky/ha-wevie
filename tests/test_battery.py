@@ -87,14 +87,14 @@ async def test_charge_logged_afterwards_shows_its_start_first(
     assert hass.states.get(BATTERY).state == "80"
     states = track(hass)
     logged = idle(
-        summary, startedAt="2026-12-22T22:00:00.000Z", endedAt="2026-12-23T08:00:00.000Z", socStart=18, socEnd=67
+        summary, startedAt="2026-12-22T22:00:00.000Z", endedAt="2026-12-23T08:00:00.000Z", socStart=22, socEnd=71
     )
     await answer(aioclient_mock, json=logged)
     await poll(hass, freezer)
-    assert states == ["18", "67"]
+    assert states == ["22", "71"]
     # The next poll changes nothing.
     await poll(hass, freezer)
-    assert states == ["18", "67"]
+    assert states == ["22", "71"]
 
 
 async def test_older_charge_after_a_delete_is_not_replayed(
@@ -129,10 +129,10 @@ async def test_wevie_without_start_levels(
     await answer(aioclient_mock, json=first)
     await set_up(hass, entry)
     states = track(hass)
-    newer = idle(summary, endedAt="2026-12-23T08:00:00.000Z", socEnd=67)
+    newer = idle(summary, endedAt="2026-12-23T08:00:00.000Z", socEnd=71)
     for field in ("startedAt", "socStart"):
         del newer["vehicles"]["12"]["lastCharge"][field]
     await answer(aioclient_mock, json=newer)
     await poll(hass, freezer)
-    assert states == ["67"]
+    assert states == ["71"]
     assert hass.states.get(BATTERY).attributes["battery_at_start"] is None
