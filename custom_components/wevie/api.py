@@ -58,9 +58,11 @@ def normalize_url(url: str) -> str:
 
 @dataclass(frozen=True, slots=True)
 class LastCharge:
+    started_at: datetime | None
     ended_at: datetime
     energy_kwh: float | None
     cost: float | None
+    soc_start: int | None
     soc_end: int | None
     provider: str | None
 
@@ -209,6 +211,10 @@ class _Reader:
             raise self._fail(key, f"one of {', '.join(options)}")
         return value
 
+    def has(self, key: str) -> bool:
+        """For fields wevie added later: a wevie from before them leaves them out, which reads as unknown."""
+        return key in self.data
+
     def object(self, key: str, nullable: bool = False) -> _Reader | None:
         value = self._get(key, nullable)
         return None if value is None else _Reader(value, self._at(key))
@@ -218,9 +224,11 @@ def _last_charge(r: _Reader | None) -> LastCharge | None:
     if r is None:
         return None
     return LastCharge(
+        started_at=r.instant("startedAt", True) if r.has("startedAt") else None,
         ended_at=r.instant("endedAt"),
         energy_kwh=r.number("energyKwh", True),
         cost=r.number("cost", True),
+        soc_start=r.int("socStart", True) if r.has("socStart") else None,
         soc_end=r.int("socEnd", True),
         provider=r.str("provider", True),
     )

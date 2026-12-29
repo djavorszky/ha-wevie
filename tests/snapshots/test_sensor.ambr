@@ -669,7 +669,7 @@
     'state': '0',
   })
 # ---
-# name: test_entities[sensor][sensor.niro_battery_after_last_charge-entry]
+# name: test_entities[sensor][sensor.niro_battery_according_to_charges-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
       None,
@@ -683,7 +683,7 @@
     'disabled_by': None,
     'domain': 'sensor',
     'entity_category': None,
-    'entity_id': 'sensor.niro_battery_after_last_charge',
+    'entity_id': 'sensor.niro_battery_according_to_charges',
     'has_entity_name': True,
     'hidden_by': None,
     'icon': None,
@@ -691,34 +691,39 @@
     'labels': set({
     }),
     'name': None,
-    'object_id_base': 'Battery after last charge',
+    'object_id_base': 'Battery according to charges',
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.BATTERY: 'battery'>,
     'original_icon': None,
-    'original_name': 'Battery after last charge',
+    'original_name': 'Battery according to charges',
     'platform': 'wevie',
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'last_charge_soc',
+    'translation_key': 'battery',
     'unique_id': '12_last_charge_soc',
     'unit_of_measurement': '%',
   })
 # ---
-# name: test_entities[sensor][sensor.niro_battery_after_last_charge-state]
+# name: test_entities[sensor][sensor.niro_battery_according_to_charges-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
+      'battery_at_end': None,
+      'battery_at_start': 35,
+      'charging': True,
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Niro Battery after last charge',
+      'ended_at': None,
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Niro Battery according to charges',
+      'started_at': '2026-12-22T08:15:00+00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
     }),
     'context': <ANY>,
-    'entity_id': 'sensor.niro_battery_after_last_charge',
+    'entity_id': 'sensor.niro_battery_according_to_charges',
     'last_changed': <ANY>,
     'last_reported': <ANY>,
     'last_updated': <ANY>,
-    'state': '80',
+    'state': '35',
   })
 # ---
 # name: test_entities[sensor][sensor.niro_charging_cost_this_month-entry]
@@ -1459,7 +1464,7 @@
     'state': '7000',
   })
 # ---
-# name: test_entities[sensor][sensor.outlander_battery_after_last_charge-entry]
+# name: test_entities[sensor][sensor.outlander_battery_according_to_charges-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
       None,
@@ -1473,7 +1478,7 @@
     'disabled_by': None,
     'domain': 'sensor',
     'entity_category': None,
-    'entity_id': 'sensor.outlander_battery_after_last_charge',
+    'entity_id': 'sensor.outlander_battery_according_to_charges',
     'has_entity_name': True,
     'hidden_by': None,
     'icon': None,
@@ -1481,30 +1486,35 @@
     'labels': set({
     }),
     'name': None,
-    'object_id_base': 'Battery after last charge',
+    'object_id_base': 'Battery according to charges',
     'options': dict({
     }),
     'original_device_class': <SensorDeviceClass.BATTERY: 'battery'>,
     'original_icon': None,
-    'original_name': 'Battery after last charge',
+    'original_name': 'Battery according to charges',
     'platform': 'wevie',
     'previous_unique_id': None,
     'suggested_object_id': None,
     'supported_features': 0,
-    'translation_key': 'last_charge_soc',
+    'translation_key': 'battery',
     'unique_id': '15_last_charge_soc',
     'unit_of_measurement': '%',
   })
 # ---
-# name: test_entities[sensor][sensor.outlander_battery_after_last_charge-state]
+# name: test_entities[sensor][sensor.outlander_battery_according_to_charges-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
+      'battery_at_end': None,
+      'battery_at_start': None,
+      'charging': False,
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outlander Battery after last charge',
+      'ended_at': '2026-12-18T06:00:00+00:00',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Outlander Battery according to charges',
+      'started_at': '2026-12-18T01:00:00+00:00',
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: '%',
     }),
     'context': <ANY>,
-    'entity_id': 'sensor.outlander_battery_after_last_charge',
+    'entity_id': 'sensor.outlander_battery_according_to_charges',
     'last_changed': <ANY>,
     'last_reported': <ANY>,
     'last_updated': <ANY>,
