@@ -17,9 +17,11 @@
       "chargeStartedAt": "2026-12-22T08:15:00.000Z",
       "chargeSocStart": 35,
       "lastCharge": {
+        "startedAt": "2026-12-19T20:00:00.000Z",
         "endedAt": "2026-12-20T06:00:00.000Z",
         "energyKwh": 30.5,
         "cost": 3500,
+        "socStart": 30,
         "socEnd": 80,
         "provider": "Home"
       },
@@ -57,9 +59,11 @@
       "chargeStartedAt": null,
       "chargeSocStart": null,
       "lastCharge": {
+        "startedAt": "2026-12-18T01:00:00.000Z",
         "endedAt": "2026-12-18T06:00:00.000Z",
         "energyKwh": 9.8,
         "cost": null,
+        "socStart": null,
         "socEnd": null,
         "provider": null
       },

@@ -145,6 +145,13 @@
         "provider"
       ],
       "properties": {
+        "startedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
         "endedAt": {
           "type": "string",
           "format": "date-time"
@@ -158,6 +165,12 @@
         "cost": {
           "type": [
             "number",
+            "null"
+          ]
+        },
+        "socStart": {
+          "type": [
+            "integer",
             "null"
           ]
         },

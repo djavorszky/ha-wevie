@@ -64,7 +64,16 @@
       "last_charge_ended": { "name": "Last charge", "state_attributes": { "provider": { "name": "Provider" } } },
       "last_charge_energy": { "name": "Last charge energy" },
       "last_charge_cost": { "name": "Last charge cost" },
-      "last_charge_soc": { "name": "Battery after last charge" },
+      "battery": {
+        "name": "Battery according to charges",
+        "state_attributes": {
+          "charging": { "name": "Charging" },
+          "battery_at_start": { "name": "Battery at start" },
+          "battery_at_end": { "name": "Battery at end" },
+          "started_at": { "name": "Started" },
+          "ended_at": { "name": "Ended" }
+        }
+      },
       "month_energy": { "name": "Energy charged this month" },
       "month_charging_cost": { "name": "Charging cost this month" },
       "month_price_per_kwh": { "name": "Price per kWh this month" },

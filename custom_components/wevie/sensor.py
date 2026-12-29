@@ -24,6 +24,8 @@ from .entity import WevieEntity
 
 PARALLEL_UPDATES = 0
 
+BATTERY = "last_charge_soc"
+
 LENGTH = {"km": UnitOfLength.KILOMETERS, "mi": UnitOfLength.MILES}
 
 
@@ -84,9 +86,11 @@ SENSORS: tuple[WevieSensorDescription, ...] = (
         value=lambda v: v.last_charge and v.last_charge.cost,
         **MONEY,
     ),
+    # The battery level the charges record; WevieBattery below. The key is the old "battery after last charge"
+    # sensor's, so the entity and its history carry over.
     WevieSensorDescription(
-        key="last_charge_soc",
-        translation_key="last_charge_soc",
+        key=BATTERY,
+        translation_key="battery",
         device_class=SensorDeviceClass.BATTERY,
         native_unit_of_measurement=PERCENTAGE,
         applies=_charges,
@@ -228,7 +232,7 @@ async def async_setup_entry(
         new = [v for key, v in coordinator.data.vehicles.items() if key not in known]
         known.update(str(v.id) for v in new)
         async_add_entities(
-            WevieSensor(coordinator, vehicle, description)
+            (WevieBattery if description.key == BATTERY else WevieSensor)(coordinator, vehicle, description)
             for vehicle in new
             for description in SENSORS
             if description.applies(vehicle)
@@ -269,3 +273,73 @@ class WevieSensor(WevieEntity, SensorEntity):
         if vehicle is None or self.entity_description.attributes is None:
             return None
         return self.entity_description.attributes(vehicle)
+
+
+class WevieBattery(WevieSensor):
+    """The battery level the charges record: the level at the start while a charge runs, the level at the end after.
+
+    So the history steps down to where the battery was before each charge, and up to where the charge left it. A
+    charge started in wevie shows its start level from then on. A charge logged only once it was over arrives whole,
+    so its start level is shown for a moment before its end level, when it is logged; the attributes keep both
+    levels and times as wevie has them.
+    """
+
+    def __init__(self, coordinator: WevieCoordinator, vehicle: Vehicle, description: WevieSensorDescription) -> None:
+        super().__init__(coordinator, vehicle, description)
+        # The end of the newest finished charge shown, and the start of the running charge shown, if any.
+        self._ended_at = vehicle.last_charge.ended_at if vehicle.last_charge else None
+        self._running_since = vehicle.charge_started_at if vehicle.charging else None
+        self._moment: int | None = None
+
+    @callback
+    def _handle_coordinator_update(self) -> None:
+        vehicle = self.vehicle
+        charge = vehicle.last_charge if vehicle else None
+        if vehicle is not None and vehicle.charging:
+            self._running_since = vehicle.charge_started_at
+        elif charge is not None and (self._ended_at is None or charge.ended_at > self._ended_at):
+            # A newer charge has finished. If its start was never shown, show it now, before its end.
+            seen_start = self._running_since is not None and self._running_since == charge.started_at
+            if charge.soc_start is not None and charge.soc_end is not None and not seen_start:
+                self._moment = charge.soc_start
+                self.async_write_ha_state()
+                self._moment = None
+            self._ended_at = charge.ended_at
+            self._running_since = None
+        super()._handle_coordinator_update()
+
+    @property
+    def native_value(self) -> int | None:
+        vehicle = self.vehicle
+        if vehicle is None:
+            return None
+        if self._moment is not None:
+            return self._moment
+        if vehicle.charging and vehicle.charge_soc_start is not None:
+            return vehicle.charge_soc_start
+        return vehicle.last_charge.soc_end if vehicle.last_charge else None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        vehicle = self.vehicle
+        if vehicle is None:
+            return None
+        if vehicle.charging:
+            started_at, soc_start, ended_at, soc_end = vehicle.charge_started_at, vehicle.charge_soc_start, None, None
+        elif vehicle.last_charge:
+            charge = vehicle.last_charge
+            started_at, soc_start, ended_at, soc_end = (
+                charge.started_at,
+                charge.soc_start,
+                charge.ended_at,
+                charge.soc_end,
+            )
+        else:
+            return None
+        return {
+            "charging": vehicle.charging,
+            "battery_at_start": soc_start,
+            "battery_at_end": soc_end,
+            "started_at": started_at.isoformat() if started_at else None,
+            "ended_at": ended_at.isoformat() if ended_at else None,
+        }

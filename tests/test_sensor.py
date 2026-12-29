@@ -44,6 +44,7 @@ async def test_figures(hass: HomeAssistant, wevie: AiohttpClientMocker, entry: M
     assert state("sensor.niro_maintenance").state == "soon"
     assert state("sensor.niro_maintenance_due").state == "2027-01-14"
     assert state("binary_sensor.niro_charging").attributes["battery_at_start"] == 35
+    assert state("sensor.niro_battery_according_to_charges").state == "35"
     assert state("sensor.niro_last_refuel") is None
 
     # Miles convert to the metric unit system tests run in.

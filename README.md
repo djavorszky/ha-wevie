@@ -27,7 +27,8 @@ show up under **Settings › Updates**.
 | Entity                                                                                            | For               |
 | ------------------------------------------------------------------------------------------------- | ----------------- |
 | Charging (on while a charge is running in wevie)                                                  | electric and PHEV |
-| Last charge, its energy, cost and battery level after it                                          | electric and PHEV |
+| Last charge, its energy and cost                                                                  | electric and PHEV |
+| Battery according to charges: the level a charge started at while it runs, then where it ended    | electric and PHEV |
 | Energy charged, charging cost and price per kWh this month                                        | electric and PHEV |
 | Last refuel and its cost, fuel cost this month                                                    | anything with a tank |
 | Other costs and running costs this month                                                          | every vehicle     |
